@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "dtype": "u8",
+  "shape": [
+    1728,
+    1
+  ],
+  "generator": "matlab/gen_scramble.m",
+  "matlab": "25.2.0.3150157 (R2025b) Update 4",
+  "lte_toolbox": "25.2",
+  "config": {
+    "nsubframe": 0,
+    "cellid": 0,
+    "rnti": 65523,
+    "length": 1728
+  }
+}
