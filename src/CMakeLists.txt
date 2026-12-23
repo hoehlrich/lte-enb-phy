@@ -1,6 +1,7 @@
 add_library(ltephy STATIC
     lte/common/fft.cpp
     lte/mod/qpsk.cpp
+    lte/mod/qam16.cpp
     lte/ofdm/ofdm_modulator.cpp
     lte/ofdm/ofdm_demodulator.cpp
     lte/coding/crc.cpp

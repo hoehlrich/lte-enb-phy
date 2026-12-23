@@ -11,7 +11,7 @@ n = 1728;
 
 for nsubframe = nsubframes
     for cellid = cellids
-        for rnti = rntis
+        for rnti = rntis 
             in = randi([0, 1], n, 1);
             out = lteULScramble(in, nsubframe, cellid, rnti);
             name = sprintf('ul/scramble_sf%d_cell%d_rnti%d_n%d', nsubframe, cellid, rnti, n);
