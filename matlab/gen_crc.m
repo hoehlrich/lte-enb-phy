@@ -23,7 +23,8 @@ for p = 1:numel(polys)
         L = numel(coded) - n;
         parity = coded(n+1:end);
 
-        name = sprintf('coding/crc%s_n%d', lower(poly), n);        cfg = struct('poly', poly, 'length', n, 'parity_bits', L);
+        name = sprintf('coding/crc%s_n%d', lower(poly), n);
+        cfg = struct('poly', poly, 'length', n, 'parity_bits', L);
         vec.write([name '_bits'], bits, 'u8', cfg);
         vec.write([name '_parity'], parity, 'u8', cfg);
     end
