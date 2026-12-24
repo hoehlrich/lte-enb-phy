@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "dtype": "i32",
+  "shape": [
+    6144,
+    1
+  ],
+  "generator": "matlab/gen_segment.m",
+  "matlab": "25.2.0.3150157 (R2025b) Update 4",
+  "lte_toolbox": "25.2",
+  "config": {
+    "length": 6144,
+    "num_blocks": 1,
+    "block": 0
+  }
+}

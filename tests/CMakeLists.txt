@@ -45,6 +45,8 @@ lte_add_test(db_test common/db_test.cpp)
 lte_add_test(ofdm_demodulator_test ofdm/ofdm_demodulator_test.cpp)
 lte_add_test(qpsk_demap_test mod/qpsk_demap_test.cpp)
 lte_add_test(crc_test coding/crc_test.cpp)
+lte_add_test(segment_plan_test coding/segment_plan_test.cpp)
+lte_add_test(segment_test coding/segment_test.cpp)
 lte_add_test(gold_test seq/gold_test.cpp)
 lte_add_test(scrambling_test ul/scrambling_test.cpp)
 
