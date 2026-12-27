@@ -6,6 +6,7 @@ add_library(ltephy STATIC
     lte/ofdm/ofdm_demodulator.cpp
     lte/coding/crc.cpp
     lte/coding/segment.cpp
+    lte/coding/turbo_encode.cpp
     lte/seq/gold.cpp
     lte/ul/scrambling.cpp
 )

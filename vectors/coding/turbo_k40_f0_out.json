@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "dtype": "i32",
+  "shape": [
+    132,
+    1
+  ],
+  "generator": "matlab/gen_turbo.m",
+  "matlab": "25.2.0.3150157 (R2025b) Update 4",
+  "lte_toolbox": "25.2",
+  "config": {
+    "block_size": 40,
+    "filler": 0
+  }
+}
