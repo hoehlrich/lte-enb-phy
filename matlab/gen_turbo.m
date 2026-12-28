@@ -22,7 +22,6 @@ vec.write('coding/turbo_allk_out', vertcat(out{:}), 'u8', cfg);
 
 % Blocks that start with filler, as [K F].
 cases = [40 0; 40 1; 40 16; 528 15; 4096 39; 6144 63];
-Table
 for n = 1:size(cases, 1)
     K = cases(n, 1);
     F = cases(n, 2);

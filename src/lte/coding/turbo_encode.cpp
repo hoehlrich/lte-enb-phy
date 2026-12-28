@@ -82,7 +82,7 @@ constexpr QppParams qpp_params(std::size_t k) {
 static_assert(qpp_params(40).f1 == 3 && qpp_params(40).f2 == 10);
 static_assert(qpp_params(6144).f1 == 263 && qpp_params(6144).f2 == 480);
 
-// Turbo code interleaver, 36.212 5.1.3.2.3
+// Turbo code interleaver, 36.212 Table 5.1.3.2.3
 // Precondition: out.size() == in.size()
 void interleave(std::span<const std::uint8_t> in, std::span<std::uint8_t> out) {
     LTE_EXPECTS(in.size() == out.size());
@@ -101,7 +101,7 @@ struct Tail {
 // Precondition: in[i] <= 1 for i = 0..(in.size() - 1)
 Tail encode_constituent(std::span<const std::uint8_t> in, std::span<std::uint8_t> parity) {
     LTE_EXPECTS(parity.size() == in.size());
-    std::uint8_t s = 0; // shift register: bit 2 = s1, bit 1 = s2, bit 0 = s3
+    std::uint8_t s = 0;  // shift register: bit 2 = s1, bit 1 = s2, bit 0 = s3
     for (std::size_t i = 0; i < in.size(); ++i) {
         LTE_EXPECTS(in[i] <= 1);
         std::uint8_t a = (in[i] ^ s ^ s >> 1) & 1;
