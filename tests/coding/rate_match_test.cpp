@@ -115,7 +115,7 @@ TEST(RateMatchProperty, ShorterOutputIsPrefix) {
 // Skipping dummy bits and the 2 * filler NULL positions leaves 3 * (K + 4) - 2 * filler valid
 // bits in the circular buffer, so the output repeats with that exact period.
 TEST(RateMatchProperty, OutputRepeatsWithCircularBufferPeriod) {
-    for (const auto [name, k, filler] : {
+    for (const auto &[name, k, filler] : {
              std::tuple{"coding/rate_match_k40_f0_in", 40U, 0U},
              std::tuple{"coding/rate_match_k40_f16_in", 40U, 16U},
          }) {
@@ -141,7 +141,7 @@ TEST(RateMatchProperty, EmptyOutputIsNoOp) {
 }
 
 TEST(RateMatchProperty, WritesOnlyInsideSpan) {
-    for (const auto [k, outlen] : {std::pair{40U, 132U}, std::pair{6144U, 3456U}}) {
+    for (const auto &[k, outlen] : {std::pair{40U, 132U}, std::pair{6144U, 3456U}}) {
         SCOPED_TRACE(::testing::Message() << "K = " << k);
         const std::vector<std::uint8_t> in(coded_size(k), 1);
         std::vector<std::uint8_t> buf(outlen + 16, 0xAA);
