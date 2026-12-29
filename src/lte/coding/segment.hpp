@@ -6,8 +6,22 @@
 
 namespace lte {
 
+inline constexpr std::size_t kMinCodeBlockSize = 40;
 inline constexpr std::size_t kMaxCodeBlockSize = 6144;  // Z
 inline constexpr std::size_t kCrcLen = 24;              // CRC24B
+
+// Spacing of legal code block sizes (36.212 Table 5.1.3-3) in the range that holds k.
+constexpr std::size_t code_block_size_step(std::size_t k) {
+    if (k <= 512) return 8;
+    if (k <= 1024) return 16;
+    if (k <= 2048) return 32;
+    return 64;
+}
+
+// True if k is a legal turbo code block size (36.212 Table 5.1.3-3).
+constexpr bool is_valid_code_block_size(std::size_t k) {
+    return k >= kMinCodeBlockSize && k <= kMaxCodeBlockSize && k % code_block_size_step(k) == 0;
+}
 
 struct SegmentPlan {
     std::size_t input_len;     // B

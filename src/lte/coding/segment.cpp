@@ -10,20 +10,10 @@
 
 namespace {
 
-constexpr std::size_t kMinCodeBlockSize = 40;
-
-// Spacing of the legal block sizes (36.212 Table 5.1.3-3) in the range that holds k.
-constexpr std::size_t size_step(std::size_t k) {
-    if (k <= 512) return 8;
-    if (k <= 1024) return 16;
-    if (k <= 2048) return 32;
-    return 64;
-}
-
 // Smallest legal block size that holds at least n bits, for n <= 6144.
 constexpr std::size_t round_up_to_size(std::size_t n) {
-    const std::size_t step = size_step(n);
-    return std::max((n + step - 1) / step * step, kMinCodeBlockSize);
+    const std::size_t step = lte::code_block_size_step(n);
+    return std::max((n + step - 1) / step * step, lte::kMinCodeBlockSize);
 }
 
 }  // namespace
@@ -44,7 +34,7 @@ SegmentPlan::SegmentPlan(std::size_t len) : input_len(len) {
 
     larger_size = round_up_to_size((bits_to_fit + num_blocks - 1) / num_blocks);
     // K- is the legal size one below K+. A single block has no smaller size.
-    smaller_size = num_blocks > 1 ? larger_size - size_step(larger_size) : 0;
+    smaller_size = num_blocks > 1 ? larger_size - code_block_size_step(larger_size) : 0;
     num_small = (num_blocks * larger_size - bits_to_fit) / (larger_size - smaller_size);
     num_large = num_blocks - num_small;
 

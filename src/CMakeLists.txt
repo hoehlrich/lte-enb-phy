@@ -7,6 +7,7 @@ add_library(ltephy STATIC
     lte/coding/crc.cpp
     lte/coding/segment.cpp
     lte/coding/turbo_encode.cpp
+    lte/coding/rate_match.cpp
     lte/seq/gold.cpp
     lte/ul/scrambling.cpp
 )

@@ -48,6 +48,7 @@ lte_add_test(crc_test coding/crc_test.cpp)
 lte_add_test(segment_plan_test coding/segment_plan_test.cpp)
 lte_add_test(segment_test coding/segment_test.cpp)
 lte_add_test(turbo_encode_test coding/turbo_encode_test.cpp)
+lte_add_test(rate_match_test coding/rate_match_test.cpp)
 lte_add_test(gold_test seq/gold_test.cpp)
 lte_add_test(scrambling_test ul/scrambling_test.cpp)
 

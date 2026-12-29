@@ -1,6 +1,5 @@
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 #include <span>
 
@@ -12,6 +11,7 @@ namespace lte {
 // Filler positions in d0 and d1 are written as 0
 // Precondition: out.size() == 3 * (in.size() + 4)
 // Precondition: in.size() is a valid block size K, 36.212 5.1.3-3
+// Precondition. in[i] <= 1 for i = 0..(in.size() - 1)
 void turbo_encode(std::span<const std::uint8_t> in, std::span<std::uint8_t> out);
 
 }  // namespace lte
